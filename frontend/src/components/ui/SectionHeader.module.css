@@ -1,0 +1,124 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xxs, 4px);
+  margin-bottom: var(--spacing-md, 16px);
+}
+
+/* Title row */
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs, 8px);
+}
+
+/* Icon */
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: var(--font-size-xl, 1.5rem);
+  line-height: 1;
+  color: var(--color-canon-red, #C4161C);
+}
+
+/* Title */
+.title {
+  font-size: var(--font-size-xl, 1.5rem);
+  font-weight: var(--font-weight-bold, 700);
+  line-height: var(--line-height-tight, 1.2);
+  color: var(--color-text-primary, #212529);
+  margin: 0;
+  position: relative;
+  padding-bottom: var(--spacing-xs, 8px);
+}
+
+/* Canon India brand-consistent underline accent */
+.title::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 40px;
+  height: 3px;
+  background-color: var(--color-canon-red, #C4161C);
+  border-radius: var(--radius-full, 9999px);
+}
+
+/* Subtitle */
+.subtitle {
+  font-size: var(--font-size-sm, 0.875rem);
+  font-weight: var(--font-weight-normal, 400);
+  line-height: var(--line-height-normal, 1.5);
+  color: var(--color-text-secondary, #6C757D);
+  margin: 0;
+}
+
+/* Focus state for accessibility */
+.title:focus-visible {
+  outline: 2px solid var(--color-link, #0056B3);
+  outline-offset: 2px;
+}
+
+/* High contrast focus states */
+@media (forced-colors: active) {
+  .title::after {
+    background-color: ButtonText;
+  }
+
+  .icon {
+    color: ButtonText;
+  }
+
+  .title:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .title::after {
+    transition: none;
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 767px) {
+  .titleRow {
+    gap: var(--spacing-xxs, 4px);
+  }
+
+  .title {
+    font-size: var(--font-size-lg, 1.25rem);
+    padding-bottom: 6px;
+  }
+
+  .title::after {
+    width: 32px;
+    height: 2px;
+  }
+
+  .icon {
+    font-size: var(--font-size-lg, 1.25rem);
+  }
+
+  .subtitle {
+    font-size: var(--font-size-xs, 0.75rem);
+  }
+
+  .container {
+    margin-bottom: var(--spacing-sm, 12px);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .title {
+    font-size: var(--font-size-xl, 1.5rem);
+  }
+
+  .container {
+    margin-bottom: var(--spacing-md, 16px);
+  }
+}

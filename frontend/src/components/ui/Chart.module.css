@@ -1,0 +1,253 @@
+.container {
+  position: relative;
+  width: 100%;
+}
+
+.container.responsive {
+  width: 100%;
+  max-width: 100%;
+}
+
+/* SVG Chart */
+.svg {
+  display: block;
+  max-width: 100%;
+  overflow: visible;
+}
+
+/* Axis Labels */
+.xLabel {
+  text-align: center;
+  font-size: var(--font-size-xs, 0.75rem);
+  color: var(--color-text-secondary, #6C757D);
+  margin-top: 4px;
+  line-height: var(--line-height-normal, 1.5);
+}
+
+.yLabel {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: rotate(-90deg) translateX(-50%);
+  transform-origin: left center;
+  font-size: var(--font-size-xs, 0.75rem);
+  color: var(--color-text-secondary, #6C757D);
+  white-space: nowrap;
+  line-height: var(--line-height-normal, 1.5);
+}
+
+/* Axis Ticks */
+.container :global(.tick text) {
+  font-size: 10px;
+  fill: var(--color-text-secondary, #6C757D);
+}
+
+.container :global(.tick line) {
+  stroke: var(--color-grey-light, #E0E0E0);
+}
+
+.container :global(.domain) {
+  stroke: var(--color-grey-light, #E0E0E0);
+}
+
+/* Grid Lines */
+.container :global(.grid line) {
+  stroke: var(--color-grey-light, #E0E0E0);
+  stroke-opacity: 0.5;
+}
+
+.container :global(.grid .domain) {
+  stroke: none;
+}
+
+/* Bars */
+.container :global(.bar) {
+  transition: opacity var(--transition-fast, 150ms ease-in-out);
+}
+
+.container :global(.bar:hover) {
+  opacity: 0.85;
+}
+
+.container :global(.bar:focus) {
+  outline: 2px solid var(--color-link, #0056B3);
+  outline-offset: 1px;
+}
+
+/* Dots (Line Chart) */
+.container :global(.dot) {
+  transition: r var(--transition-fast, 150ms ease-in-out);
+}
+
+.container :global(.dot:hover) {
+  r: 6;
+}
+
+/* Arc (Donut Chart) */
+.container :global(.arc path) {
+  transition: opacity var(--transition-fast, 150ms ease-in-out);
+}
+
+.container :global(.arc path:hover) {
+  opacity: 0.85;
+}
+
+/* Tooltip */
+.tooltip {
+  position: absolute;
+  pointer-events: none;
+  background-color: var(--color-grey-dark, #333333);
+  color: var(--color-white, #FFFFFF);
+  font-size: var(--font-size-xs, 0.75rem);
+  font-weight: var(--font-weight-medium, 500);
+  line-height: var(--line-height-tight, 1.2);
+  padding: var(--spacing-xxs, 4px) var(--spacing-xs, 8px);
+  border-radius: var(--radius-base, 4px);
+  box-shadow: var(--shadow-md, 0 4px 6px rgba(0, 0, 0, 0.1), 0 2px 4px rgba(0, 0, 0, 0.06));
+  white-space: nowrap;
+  z-index: var(--z-tooltip, 600);
+  opacity: 0;
+  transition: opacity var(--transition-fast, 150ms ease-in-out);
+}
+
+.tooltip.visible {
+  opacity: 1;
+}
+
+.tooltipLabel {
+  font-weight: var(--font-weight-semibold, 600);
+  margin-bottom: 2px;
+}
+
+.tooltipValue {
+  font-weight: var(--font-weight-normal, 400);
+}
+
+/* Legend */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs, 8px) var(--spacing-md, 16px);
+  justify-content: center;
+  margin-top: var(--spacing-xs, 8px);
+  font-size: var(--font-size-xs, 0.75rem);
+  color: var(--color-text-secondary, #6C757D);
+}
+
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xxs, 4px);
+  white-space: nowrap;
+}
+
+.legendSwatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-sm, 2px);
+  flex-shrink: 0;
+}
+
+.legendLabel {
+  line-height: 1;
+}
+
+/* Screen Reader Only Table */
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* No Data State */
+.noData {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 200px;
+  color: var(--color-text-muted, #ADB5BD);
+  font-size: var(--font-size-sm, 0.875rem);
+  font-style: italic;
+  text-align: center;
+}
+
+/* Loading State */
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 200px;
+  color: var(--color-text-muted, #ADB5BD);
+  font-size: var(--font-size-sm, 0.875rem);
+}
+
+/* High contrast focus states */
+@media (forced-colors: active) {
+  .container :global(.bar:focus) {
+    outline: 2px solid Highlight;
+    outline-offset: 1px;
+  }
+
+  .tooltip {
+    border: 1px solid ButtonText;
+  }
+
+  .legendSwatch {
+    border: 1px solid ButtonText;
+  }
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .container :global(.bar) {
+    transition: none;
+  }
+
+  .container :global(.dot) {
+    transition: none;
+  }
+
+  .container :global(.arc path) {
+    transition: none;
+  }
+
+  .tooltip {
+    transition: none;
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 767px) {
+  .legend {
+    gap: var(--spacing-xxs, 4px) var(--spacing-sm, 12px);
+    font-size: 10px;
+  }
+
+  .legendSwatch {
+    width: 8px;
+    height: 8px;
+  }
+
+  .xLabel {
+    font-size: 10px;
+  }
+
+  .yLabel {
+    font-size: 10px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .legend {
+    gap: var(--spacing-xxs, 4px) var(--spacing-md, 16px);
+  }
+}

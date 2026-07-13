@@ -1,0 +1,133 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  user-select: none;
+  font-weight: var(--font-weight-semibold, 600);
+  line-height: var(--line-height-tight, 1.2);
+  border-style: solid;
+  border-width: 1px;
+  transition: var(--transition-fast, 150ms ease-in-out);
+}
+
+.badge:focus-visible {
+  outline: 2px solid var(--color-link, #0056B3);
+  outline-offset: 2px;
+}
+
+/* Size variants */
+.sm {
+  font-size: var(--font-size-xs, 0.75rem);
+  padding: 2px 6px;
+  gap: 4px;
+  border-radius: var(--radius-sm, 2px);
+}
+
+.md {
+  font-size: var(--font-size-sm, 0.875rem);
+  padding: 4px 10px;
+  gap: 6px;
+  border-radius: var(--radius-base, 4px);
+}
+
+.lg {
+  font-size: var(--font-size-base, 1rem);
+  padding: 6px 14px;
+  gap: 8px;
+  border-radius: var(--radius-md, 6px);
+}
+
+/* Icon */
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.sm .icon {
+  font-size: 0.7rem;
+}
+
+.md .icon {
+  font-size: 0.85rem;
+}
+
+.lg .icon {
+  font-size: 1rem;
+}
+
+/* Label */
+.label {
+  line-height: 1;
+}
+
+/* RAG Status Colors */
+.green {
+  color: var(--rag-green, var(--color-success-green, #28A745));
+  background-color: var(--rag-bg-green, rgba(40, 167, 69, 0.1));
+  border-color: var(--rag-green, var(--color-success-green, #28A745));
+}
+
+.amber {
+  color: var(--rag-amber, var(--color-warning-amber, #FFC107));
+  background-color: var(--rag-bg-amber, rgba(255, 193, 7, 0.1));
+  border-color: var(--rag-amber, var(--color-warning-amber, #FFC107));
+}
+
+.red {
+  color: var(--rag-red, var(--color-danger-red, #DC3545));
+  background-color: var(--rag-bg-red, rgba(220, 53, 69, 0.1));
+  border-color: var(--rag-red, var(--color-danger-red, #DC3545));
+}
+
+/* High contrast focus states */
+@media (forced-colors: active) {
+  .badge {
+    border: 2px solid ButtonText;
+  }
+
+  .green {
+    color: ButtonText;
+    background-color: ButtonFace;
+    border-color: ButtonText;
+  }
+
+  .amber {
+    color: ButtonText;
+    background-color: ButtonFace;
+    border-color: ButtonText;
+  }
+
+  .red {
+    color: ButtonText;
+    background-color: ButtonFace;
+    border-color: ButtonText;
+  }
+
+  .badge:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}
+
+/* Hover state for interactive contexts */
+.green:hover {
+  background-color: rgba(40, 167, 69, 0.18);
+}
+
+.amber:hover {
+  background-color: rgba(255, 193, 7, 0.18);
+}
+
+.red:hover {
+  background-color: rgba(220, 53, 69, 0.18);
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .badge {
+    transition: none;
+  }
+}

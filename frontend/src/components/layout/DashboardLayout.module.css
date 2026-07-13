@@ -1,0 +1,128 @@
+.layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: var(--color-background, #F5F5F5);
+}
+
+/* Body: sidebar + main content */
+.body {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Sidebar wrapper (desktop) */
+.sidebarWrapper {
+  flex-shrink: 0;
+  height: calc(100vh - 64px);
+  position: sticky;
+  top: 64px;
+}
+
+/* Main content area */
+.mainContent {
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto;
+  padding: var(--spacing-lg, 24px);
+  max-width: var(--grid-max-width, 1440px);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* 12-column grid: sidebar takes ~2 columns, content takes ~10 columns */
+.gridBody {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Skip navigation target */
+.skipTarget:focus {
+  outline: 2px solid var(--color-link, #0056B3);
+  outline-offset: 2px;
+}
+
+/* Mobile breakpoint */
+@media (max-width: 767px) {
+  .sidebarWrapper {
+    display: none !important;
+  }
+
+  .gridBody {
+    grid-template-columns: 1fr;
+  }
+
+  .mainContent {
+    padding: var(--spacing-sm, 12px);
+  }
+
+  .body {
+    flex-direction: column;
+  }
+}
+
+/* Tablet breakpoint */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .sidebarWrapper {
+    display: none !important;
+  }
+
+  .gridBody {
+    grid-template-columns: 1fr;
+  }
+
+  .mainContent {
+    padding: var(--spacing-md, 16px);
+  }
+}
+
+/* Desktop breakpoint */
+@media (min-width: 1024px) {
+  .sidebarWrapper {
+    display: flex;
+  }
+
+  .gridBody {
+    grid-template-columns: 240px 1fr;
+  }
+
+  .mainContent {
+    padding: var(--spacing-lg, 24px);
+  }
+}
+
+/* Wide breakpoint */
+@media (min-width: 1440px) {
+  .mainContent {
+    max-width: var(--grid-max-width, 1440px);
+    margin: 0 auto;
+  }
+}
+
+/* High contrast focus states */
+@media (forced-colors: active) {
+  .layout {
+    border: 1px solid ButtonText;
+  }
+
+  .sidebarWrapper {
+    border-right: 2px solid ButtonText;
+  }
+
+  .mainContent:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .mainContent {
+    scroll-behavior: auto;
+  }
+}

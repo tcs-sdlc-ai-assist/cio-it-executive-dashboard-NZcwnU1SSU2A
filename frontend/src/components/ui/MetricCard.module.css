@@ -1,0 +1,272 @@
+.container {
+  background-color: var(--color-white, #FFFFFF);
+  border: 1px solid var(--color-border, #DEE2E6);
+  border-radius: var(--radius-lg, 8px);
+  box-shadow: var(--shadow-card, 0 2px 8px rgba(0, 0, 0, 0.08));
+  overflow: hidden;
+  transition: box-shadow var(--transition-fast, 150ms ease-in-out);
+  width: 100%;
+}
+
+.container:hover {
+  box-shadow: var(--shadow-card-hover, 0 4px 12px rgba(0, 0, 0, 0.12));
+}
+
+/* Status border accent variants */
+.statusGreen {
+  border-top: 3px solid var(--rag-green, var(--color-success-green, #28A745));
+}
+
+.statusAmber {
+  border-top: 3px solid var(--rag-amber, var(--color-warning-amber, #FFC107));
+}
+
+.statusRed {
+  border-top: 3px solid var(--rag-red, var(--color-danger-red, #DC3545));
+}
+
+/* Body */
+.body {
+  padding: var(--spacing-md, 16px);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs, 8px);
+}
+
+/* Header row */
+.headerRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-xs, 8px);
+}
+
+/* Label */
+.label {
+  font-size: var(--font-size-xs, 0.75rem);
+  font-weight: var(--font-weight-medium, 500);
+  line-height: var(--line-height-normal, 1.5);
+  color: var(--color-text-secondary, #6C757D);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Value row */
+.valueRow {
+  display: flex;
+  align-items: baseline;
+  gap: var(--spacing-xs, 8px);
+}
+
+/* Value */
+.value {
+  font-size: var(--font-size-2xl, 1.75rem);
+  font-weight: var(--font-weight-bold, 700);
+  line-height: var(--line-height-tight, 1.2);
+  color: var(--color-text-primary, #212529);
+  margin: 0;
+}
+
+/* Trend container */
+.trendContainer {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+/* Trend icon */
+.trendIcon {
+  font-size: var(--font-size-base, 1rem);
+  font-weight: var(--font-weight-bold, 700);
+  line-height: 1;
+}
+
+/* Trend label */
+.trendLabel {
+  font-size: var(--font-size-xs, 0.75rem);
+  font-weight: var(--font-weight-medium, 500);
+  line-height: 1;
+}
+
+/* Trend color variants */
+.trendImproving {
+  color: var(--rag-green, var(--color-success-green, #28A745));
+}
+
+.trendStable {
+  color: var(--color-text-secondary, #6C757D);
+}
+
+.trendDeclining {
+  color: var(--rag-red, var(--color-danger-red, #DC3545));
+}
+
+.trendIncreasing {
+  color: var(--rag-green, var(--color-success-green, #28A745));
+}
+
+.trendDecreasing {
+  color: var(--rag-red, var(--color-danger-red, #DC3545));
+}
+
+/* Target */
+.target {
+  font-size: var(--font-size-xs, 0.75rem);
+  font-weight: var(--font-weight-normal, 400);
+  line-height: var(--line-height-normal, 1.5);
+  color: var(--color-text-muted, #ADB5BD);
+  margin: 0;
+}
+
+/* Variance container */
+.varianceContainer {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs, 8px);
+  flex-wrap: wrap;
+}
+
+/* Variance */
+.variance {
+  font-size: var(--font-size-xs, 0.75rem);
+  font-weight: var(--font-weight-semibold, 600);
+  line-height: var(--line-height-normal, 1.5);
+  margin: 0;
+}
+
+.variancePositive {
+  color: var(--rag-green, var(--color-success-green, #28A745));
+}
+
+.varianceNegative {
+  color: var(--rag-red, var(--color-danger-red, #DC3545));
+}
+
+.varianceNeutral {
+  color: var(--color-text-secondary, #6C757D);
+}
+
+/* Description */
+.description {
+  font-size: var(--font-size-xs, 0.75rem);
+  font-weight: var(--font-weight-normal, 400);
+  line-height: var(--line-height-normal, 1.5);
+  color: var(--color-text-muted, #ADB5BD);
+  margin: 0;
+}
+
+/* Compact variant */
+.compact .body {
+  padding: var(--spacing-sm, 12px);
+  gap: var(--spacing-xxs, 4px);
+}
+
+.compact .value {
+  font-size: var(--font-size-xl, 1.5rem);
+}
+
+.compact .label {
+  font-size: 10px;
+}
+
+/* Focus state for accessibility */
+.container:focus-visible {
+  outline: 2px solid var(--color-link, #0056B3);
+  outline-offset: 2px;
+}
+
+/* High contrast focus states */
+@media (forced-colors: active) {
+  .container {
+    border: 2px solid ButtonText;
+  }
+
+  .container:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+
+  .statusGreen,
+  .statusAmber,
+  .statusRed {
+    border-top: 3px solid ButtonText;
+  }
+
+  .container:hover {
+    box-shadow: none;
+  }
+
+  .trendImproving,
+  .trendStable,
+  .trendDeclining,
+  .trendIncreasing,
+  .trendDecreasing {
+    color: ButtonText;
+  }
+
+  .variancePositive,
+  .varianceNegative,
+  .varianceNeutral {
+    color: ButtonText;
+  }
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .container {
+    transition: none;
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 767px) {
+  .body {
+    padding: var(--spacing-sm, 12px);
+    gap: var(--spacing-xxs, 4px);
+  }
+
+  .value {
+    font-size: var(--font-size-xl, 1.5rem);
+  }
+
+  .label {
+    font-size: 10px;
+  }
+
+  .trendIcon {
+    font-size: var(--font-size-sm, 0.875rem);
+  }
+
+  .trendLabel {
+    font-size: 10px;
+  }
+
+  .target {
+    font-size: 10px;
+  }
+
+  .variance {
+    font-size: 10px;
+  }
+
+  .description {
+    font-size: 10px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .body {
+    padding: var(--spacing-sm, 12px) var(--spacing-md, 16px);
+  }
+
+  .value {
+    font-size: var(--font-size-xl, 1.5rem);
+  }
+}

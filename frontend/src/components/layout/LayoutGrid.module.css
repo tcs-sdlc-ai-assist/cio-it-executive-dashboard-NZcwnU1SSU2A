@@ -1,0 +1,208 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--spacing-md, 16px);
+  width: 100%;
+  max-width: var(--grid-max-width, 1440px);
+  margin: 0 auto;
+}
+
+/* Grid gap variants */
+.gapXxs {
+  gap: var(--spacing-xxs, 4px);
+}
+
+.gapXs {
+  gap: var(--spacing-xs, 8px);
+}
+
+.gapSm {
+  gap: var(--spacing-sm, 12px);
+}
+
+.gapMd {
+  gap: var(--spacing-md, 16px);
+}
+
+.gapLg {
+  gap: var(--spacing-lg, 24px);
+}
+
+.gapXl {
+  gap: var(--spacing-xl, 32px);
+}
+
+/* Column count variants */
+.columns1 {
+  grid-template-columns: repeat(1, 1fr);
+}
+
+.columns2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.columns3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.columns4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.columns5 {
+  grid-template-columns: repeat(5, 1fr);
+}
+
+.columns6 {
+  grid-template-columns: repeat(6, 1fr);
+}
+
+.columns7 {
+  grid-template-columns: repeat(7, 1fr);
+}
+
+.columns8 {
+  grid-template-columns: repeat(8, 1fr);
+}
+
+.columns9 {
+  grid-template-columns: repeat(9, 1fr);
+}
+
+.columns10 {
+  grid-template-columns: repeat(10, 1fr);
+}
+
+.columns11 {
+  grid-template-columns: repeat(11, 1fr);
+}
+
+.columns12 {
+  grid-template-columns: repeat(12, 1fr);
+}
+
+/* Grid item */
+.item {
+  min-width: 0;
+}
+
+/* Grid item span classes */
+.span1 {
+  grid-column: span 1;
+}
+
+.span2 {
+  grid-column: span 2;
+}
+
+.span3 {
+  grid-column: span 3;
+}
+
+.span4 {
+  grid-column: span 4;
+}
+
+.span5 {
+  grid-column: span 5;
+}
+
+.span6 {
+  grid-column: span 6;
+}
+
+.span7 {
+  grid-column: span 7;
+}
+
+.span8 {
+  grid-column: span 8;
+}
+
+.span9 {
+  grid-column: span 9;
+}
+
+.span10 {
+  grid-column: span 10;
+}
+
+.span11 {
+  grid-column: span 11;
+}
+
+.span12 {
+  grid-column: span 12;
+}
+
+/* Tablet breakpoint: collapse to 6-column grid */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .grid {
+    grid-template-columns: repeat(6, 1fr) !important;
+  }
+
+  /* Tablet span overrides */
+  .tabletSpan1 {
+    grid-column: span 1;
+  }
+
+  .tabletSpan2 {
+    grid-column: span 2;
+  }
+
+  .tabletSpan3 {
+    grid-column: span 3;
+  }
+
+  .tabletSpan4 {
+    grid-column: span 4;
+  }
+
+  .tabletSpan5 {
+    grid-column: span 5;
+  }
+
+  .tabletSpan6 {
+    grid-column: span 6;
+  }
+
+  /* Clamp desktop spans that exceed 6 columns on tablet */
+  .span7,
+  .span8,
+  .span9,
+  .span10,
+  .span11,
+  .span12 {
+    grid-column: span 6;
+  }
+}
+
+/* Mobile breakpoint: collapse to single column */
+@media (max-width: 767px) {
+  .grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .item {
+    grid-column: span 1 !important;
+  }
+
+  /* Mobile span overrides */
+  .mobileSpan1 {
+    grid-column: span 1 !important;
+  }
+}
+
+/* High contrast focus states */
+@media (forced-colors: active) {
+  .grid {
+    gap: var(--spacing-md, 16px);
+  }
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .item {
+    transition: none;
+  }
+}

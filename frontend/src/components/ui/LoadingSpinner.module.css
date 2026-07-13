@@ -1,0 +1,127 @@
+.container {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.container.sm {
+  gap: 6px;
+}
+
+.container.md {
+  gap: 8px;
+}
+
+.container.lg {
+  gap: 12px;
+}
+
+/* Spinner */
+.spinner {
+  border-style: solid;
+  border-color: var(--color-grey-light, #E0E0E0);
+  border-top-color: var(--color-canon-red, #C4161C);
+  border-radius: 50%;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  animation: loadingSpinnerRotate 0.8s linear infinite;
+}
+
+.spinner.sm {
+  width: 16px;
+  height: 16px;
+  border-width: 2px;
+}
+
+.spinner.md {
+  width: 32px;
+  height: 32px;
+  border-width: 3px;
+}
+
+.spinner.lg {
+  width: 48px;
+  height: 48px;
+  border-width: 4px;
+}
+
+/* Label */
+.label {
+  font-weight: var(--font-weight-medium, 500);
+  line-height: var(--line-height-normal, 1.5);
+  color: var(--color-text-secondary, #6C757D);
+  margin: 0;
+}
+
+.label.sm {
+  font-size: var(--font-size-xs, 0.75rem);
+}
+
+.label.md {
+  font-size: var(--font-size-sm, 0.875rem);
+}
+
+.label.lg {
+  font-size: var(--font-size-base, 1rem);
+}
+
+/* Keyframes */
+@keyframes loadingSpinnerRotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* High contrast focus states */
+@media (forced-colors: active) {
+  .spinner {
+    border-color: ButtonText;
+    border-top-color: Highlight;
+  }
+
+  .label {
+    color: ButtonText;
+  }
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none;
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 767px) {
+  .spinner.md {
+    width: 24px;
+    height: 24px;
+    border-width: 2.5px;
+  }
+
+  .spinner.lg {
+    width: 36px;
+    height: 36px;
+    border-width: 3px;
+  }
+
+  .label.md {
+    font-size: var(--font-size-xs, 0.75rem);
+  }
+
+  .label.lg {
+    font-size: var(--font-size-sm, 0.875rem);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .spinner.lg {
+    width: 40px;
+    height: 40px;
+    border-width: 3.5px;
+  }
+}

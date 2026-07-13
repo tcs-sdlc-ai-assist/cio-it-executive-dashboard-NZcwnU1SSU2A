@@ -1,0 +1,173 @@
+.container {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.container.sm {
+  gap: 6px;
+}
+
+.container.md {
+  gap: 8px;
+}
+
+.container.lg {
+  gap: 10px;
+}
+
+/* Track */
+.track {
+  flex: 1;
+  background-color: var(--color-grey-light, #E0E0E0);
+  overflow: hidden;
+  position: relative;
+}
+
+.track:focus-visible {
+  outline: 2px solid var(--color-link, #0056B3);
+  outline-offset: 2px;
+}
+
+.track.sm {
+  height: 8px;
+  border-radius: var(--radius-sm, 2px);
+}
+
+.track.md {
+  height: 12px;
+  border-radius: var(--radius-base, 4px);
+}
+
+.track.lg {
+  height: 18px;
+  border-radius: var(--radius-md, 6px);
+}
+
+/* Fill */
+.fill {
+  height: 100%;
+  transition: none;
+}
+
+.fill.sm {
+  border-radius: var(--radius-sm, 2px);
+}
+
+.fill.md {
+  border-radius: var(--radius-base, 4px);
+}
+
+.fill.lg {
+  border-radius: var(--radius-md, 6px);
+}
+
+.fill.animated {
+  transition: width 600ms ease-in-out;
+}
+
+/* Fill color variants */
+.fill.green {
+  background-color: var(--rag-green, var(--color-success-green, #28A745));
+}
+
+.fill.amber {
+  background-color: var(--rag-amber, var(--color-warning-amber, #FFC107));
+}
+
+.fill.red {
+  background-color: var(--rag-red, var(--color-danger-red, #DC3545));
+}
+
+.fill.canon {
+  background-color: var(--color-canon-red, #C4161C);
+}
+
+.fill.info {
+  background-color: var(--color-info, #17A2B8);
+}
+
+/* Label */
+.label {
+  font-weight: var(--font-weight-semibold, 600);
+  line-height: var(--line-height-tight, 1.2);
+  color: var(--color-text-primary, #212529);
+  white-space: nowrap;
+  min-width: 3.5em;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.label.sm {
+  font-size: var(--font-size-xs, 0.75rem);
+}
+
+.label.md {
+  font-size: var(--font-size-sm, 0.875rem);
+}
+
+.label.lg {
+  font-size: var(--font-size-base, 1rem);
+}
+
+/* Animation keyframes */
+@keyframes progressFillIn {
+  from {
+    width: 0;
+  }
+}
+
+.fill.animateIn {
+  animation: progressFillIn 600ms ease-in-out;
+}
+
+@keyframes progressPulse {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.fill.pulse {
+  animation: progressPulse 2s ease-in-out infinite;
+}
+
+/* High contrast focus states */
+@media (forced-colors: active) {
+  .track {
+    border: 1px solid ButtonText;
+  }
+
+  .fill {
+    background-color: Highlight;
+  }
+
+  .track:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .fill {
+    transition: none;
+  }
+
+  .fill.animated {
+    transition: none;
+  }
+
+  .fill.animateIn {
+    animation: none;
+  }
+
+  .fill.pulse {
+    animation: none;
+  }
+}
